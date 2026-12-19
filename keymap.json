@@ -1,0 +1,57 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-r": "task::Rerun",
+      "alt-f12": "terminal_panel::ToggleFocus",
+      "cmd-9": "git_panel::ToggleFocus",
+      "cmd-shift-a": "command_palette::Toggle",
+      "cmd-alt-d": "git::BranchDiff",
+      "ctrl-d": "debugger::Rerun",
+      "cmd-f2": "debugger::Stop",
+      "ctrl-alt-w": "git::Worktree",
+      "ctrl-shift-d": "debugger::Start",
+      "ctrl-shift-c": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: console (frontend dev server, :8080)"
+        }
+      ],
+      "ctrl-shift-s": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: run nakama"
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-r": "editor::SpawnNearestTask",
+      "ctrl-alt-shift-down": "editor::GoToHunk",
+      "ctrl-alt-shift-up": "editor::GoToPreviousHunk",
+      "cmd-alt-shift-d": "editor::ToggleSelectedDiffHunks",
+      "cmd-alt-z": "git::Restore",
+      "cmd-alt-b": "editor::GoToImplementation",
+      "cmd-u": "editor::GoToImplementation",
+      "cmd-alt-shift-g": "git::ToggleDiffBase",
+      "ctrl-d": "debugger::Rerun",
+      "cmd-f2": "debugger::Stop",
+      "ctrl-alt-w": "git::Worktree",
+      "ctrl-shift-d": "debugger::Start",
+      "ctrl-shift-c": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: console (frontend dev server, :8080)"
+        }
+      ],
+      "ctrl-shift-s": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: run nakama"
+        }
+      ]
+    }
+  }
+]
