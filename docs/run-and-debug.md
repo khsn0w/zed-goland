@@ -16,6 +16,8 @@ Zed shows a ▶ next to every test function, subtest, table test case, benchmark
 2. Start: ▶ → **Debug** on a test, or `⌃⇧D` to pick a debug config.
 3. When it stops, the debug panel shows the threads, the stack, the variables, and a console where you can evaluate expressions (`userID`, `len(req.Keys)`, ...).
 
+![The debugger stopped at a breakpoint in a repository method, reached from a console rpc: call stack, inline value of userID, and an evaluated expression in the debug console](img/debug-server-breakpoint.png)
+
 Then: `F8` step over, `F7` step into, `⇧F8` step out, `F9` resume, `⌘F2` stop, `⌃D` rerun the last session.
 
 To debug a process that is already running: `⌃⇧D`, then the **Attach** tab, then pick the process.
