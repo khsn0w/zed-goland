@@ -1,9 +1,10 @@
 # zed-goland
 
-[Zed](https://zed.dev) set up to feel like GoLand, for working on `voodoo-nakama`.
-One script installs everything: GoLand keymap and look, run and debug, databases, the console, worktrees, PR review and proto support.
+[Zed](https://zed.dev) set up to feel like GoLand.
 
-I use it with Herdr to run coding agents. Zed is where I read code, review diffs and PRs, and run or debug the server.
+Zed is a fast native editor. With the JetBrains keymap, a JetBrains theme and icons, gopls, Delve and a few tasks, it covers what I used GoLand for every day: navigation, running and debugging tests and servers, git and PR review. It also handles the agent workflow: one git worktree per task.
+
+I use it next to Herdr, which runs my coding agents. Zed is where I read code, review diffs and PRs, and run or debug.
 
 ## Install
 
@@ -18,100 +19,50 @@ git clone git@github.com:khsn0w/zed-goland.git ~/pro_workspace/zed-goland
 - `gopls`, `dlv` (Delve, the Go debugger) and `buf` 1.76 (proto language server)
 - the Zed config in `~/.config/zed/`: settings, keymap, tasks, debug configs. Files already there are backed up as `*.bak.<timestamp>`
 
-It expects `voodoo-nakama` in `~/pro_workspace/voodoo-nakama`. Pass another path as the first argument if yours is elsewhere.
+To add a project example, name it: `./setup.sh nakama`. See [examples](#examples).
 
-## Keys
-
-Zed uses its JetBrains keymap as the base, so most GoLand shortcuts already work (`⌘B` go to definition, `⌘⌥B` / `⌘U` go to implementation, ...). Added on top:
+## Most used keys
 
 | Key | Does |
 |---|---|
-| `⌃⇧D` | Pick a debug config and start it |
-| `⌃D` | Rerun the last debug session |
-| `⌘F2` | Stop the debugger |
-| `⌃⇧S` | Run nakama (no debugger) |
-| `⌃⇧C` | Run the console (frontend) on http://localhost:8080 |
-| `⌃R` | Rerun the last task |
+| `⇧⇧` or `⌘⇧A` | Find action |
+| `⌘O` / `⌘⇧O` | Go to symbol / file |
+| `⌘B` / `⌘⌥B` | Go to definition / implementation |
+| `⌥F7` | Find usages |
+| `⇧F6` | Rename |
+| `⌥⏎` | Show code actions |
 | `⌃⇧R` | Run the test under the cursor |
+| `⌃⇧D` / `⇧F9` | Start debugging (pick a config) |
+| `⌃F8` | Toggle breakpoint |
+| `F8` / `F7` / `F9` | Step over / step into / resume |
+| `⌘⌥D` | Diff of the branch against master |
 | `⌃⌥W` | Switch git worktree |
-| `⌘⌥D` | Full diff of the branch against master |
-| `⌃⌥⇧↓` / `⌃⌥⇧↑` | Next / previous changed block |
-| `⌘⇧A` | Command palette (Find Action) |
-| `⌥F12` | Terminal |
-| `⌘9` | Git panel |
 
-`⌥` is the Option key. If a key clashes with a window manager such as Rectangle, change it in `~/.config/zed/keymap.json`.
+`⌥` is the Option key. The full list is in [GoLand to Zed](docs/goland-to-zed.md).
 
-## Run and debug
+## Docs
 
-The databases start by themselves: every debug config first runs `ensure-dbs.sh`. It opens Docker Desktop if it is not running, then runs `go tool task db:up` (start Postgres, Redis, MemoryDB and MinIO, then run migrations).
+- [GoLand to Zed](docs/goland-to-zed.md): key cheat sheet, and what is different or missing
+- [Run and debug](docs/run-and-debug.md): tests from the gutter, debug configs, tasks, start a database before a debug run
+- [Git and PR review](docs/git-and-review.md): diff against master, changed blocks, blame, PR tasks
+- [Worktrees and agents](docs/worktrees-and-agents.md): one worktree per agent, same config everywhere
+- [Languages](docs/languages.md): gopls settings, proto files with buf
+- [Troubleshooting](docs/troubleshooting.md)
 
-The debug build needs the generated proto code. Run `go tool task proto` once on a fresh checkout.
+## Examples
 
-### Debug one test
+Project-specific tasks, debug configs and keys, built on the core. Each example is a folder in `examples/`.
 
-1. Put a breakpoint: click left of the line number.
-2. Click ▶ next to a test function or a Gwen suite method (`func (s *MyTest) TestSomething()`), then pick **Debug**.
-
-It works for testify suites too: Zed runs only that method.
-The first debug build takes about a minute; later ones are faster.
-
-To debug every test in a package, use `⌃⇧D` and pick **nakama: debug tests in current file's package**.
-
-### Debug the server
-
-1. `⌃⇧D`, pick **nakama: debug server (local config)**.
-2. Put a breakpoint in a manager or handler.
-3. Call an rpc: from the console (http://localhost:7351, `admin` / `password`), the frontend, or a client.
-
-The debug panel shows the stack, variables, and a console to evaluate expressions (`userID`, `req.Keys`, ...).
-After the first run, `⌃D` restarts the same session.
-
-### Run without the debugger
-
-- `⌃⇧S` runs `go tool task run` in a terminal tab
-- `⌃⇧C` runs the console dev server (`go tool task console:run`)
-- `⌘⇧A`, then `task: spawn`, lists every task: build, proto, test package, lint, deadcode, ...
-
-## Worktrees and agents
-
-Agents work best in their own git worktree, one per task. All the Zed config is global, so every worktree gets the same tasks, debug configs and keys, whoever created it (Zed, Herdr, `git worktree add`).
-
-- `⌃⌥W` switches the window to another worktree
-- All worktrees share the same local databases (`docker-compose-dbs.yml` pins the project name `nakama-dbs`)
-
-## PR review
-
-- Task **PR: review a PR**: pick a PR with fzf. It is checked out in a dedicated review worktree (`~/pro_workspace/.worktrees/voodoo-nakama-review`) and opened in Zed. Needs `gh` and `fzf`.
-- `⌘⌥D` shows the full diff of the branch against master
-- The gutter marks every change against master, not only uncommitted ones (`git.diff_base: default_branch`)
-- Tasks **PR: show description and comments**, **PR: show CI checks**, **PR: open in browser**
-
-## Proto files
-
-Only the `buf` language server runs on `.proto` files. It reads `buf.yaml`, so imports such as `extensions.proto` and `google/api/annotations.proto` resolve, and `⌘B` jumps into them.
-
-- The proto extension's other servers (`protols`, `protobuf-language-server`) are turned off: they ignore `buf.yaml` and show "failed to find proto file" on imports
-- Use buf 1.76 or newer for the language server: 1.59 shows thousands of warnings from googleapis files on the file you have open. The repo's codegen keeps its own pinned buf, so `task proto` is not affected
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `?` boxes in the terminal prompt | Terminal font must be `JetBrainsMono Nerd Font` (set by `setup.sh`) |
-| Debug build fails on missing packages | `go tool task proto` |
-| Server panics at startup | Run `go tool task run`. If it panics too, it is the app, not Zed. Often a stale config stored in the local database |
-| Proto imports red or many yellow warnings | `buf --version` should be 1.76+, then `editor: restart language server` |
-| A breakpoint in a test file shows "Failed to set breakpoints" while debugging the server | Expected: test files are not in the server binary |
+- [nakama](examples/nakama/README.md): debug the `voodoo-nakama` server with its databases started first, run the console frontend, review a PR in a dedicated worktree
 
 ## Change the config
 
-Edit the live files in `~/.config/zed/` (Zed reloads them right away), then copy them back to this repo:
+Edit the live files in `~/.config/zed/` (Zed reloads them right away), then copy them back into the repo:
 
 ```bash
 ./capture.sh
 ```
 
-It replaces your home and repo paths with `$HOME` and `$ZED_GOLAND`, which `setup.sh` fills in on install.
+It splits the live config back into `core/` and `examples/<name>/`: an entry that names an example (a label such as `nakama: ...`, or a script path) goes to that example. Your home and repo paths become `$HOME` and `$ZED_GOLAND`, which `setup.sh` fills in on install.
 
 Do not symlink `~/.config/zed` files to this repo: Zed does not reload a file changed through a symlink.

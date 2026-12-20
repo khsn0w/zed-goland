@@ -1,0 +1,23 @@
+[
+  {
+    "label": "go: debug tests in current package",
+    "adapter": "Delve",
+    "request": "launch",
+    "mode": "test",
+    "program": "$ZED_DIRNAME",
+    "cwd": "$ZED_DIRNAME",
+    "args": [
+      "-test.count",
+      "1"
+    ]
+  },
+  {
+    "label": "go: debug main package (project root)",
+    "adapter": "Delve",
+    "request": "launch",
+    "mode": "debug",
+    "program": "$ZED_WORKTREE_ROOT",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": []
+  }
+]

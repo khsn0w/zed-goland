@@ -117,14 +117,13 @@
         "usePlaceholders": false,
         "completeUnimported": true,
         "directoryFilters": [
-          "-**/node_modules",
-          "-console/ui"
+          "-**/node_modules"
         ]
       }
     },
     "buf": {
       "binary": {
-        "path": "$ZED_GOLAND/buf-lsp.sh",
+        "path": "$ZED_GOLAND/core/buf-lsp.sh",
         "arguments": [
           "lsp",
           "serve"

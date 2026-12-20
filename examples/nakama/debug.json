@@ -6,10 +6,15 @@
     "mode": "debug",
     "program": "$ZED_WORKTREE_ROOT",
     "cwd": "$ZED_WORKTREE_ROOT",
-    "args": ["--config", "./tests/resources/nakama-config-local.yml"],
+    "args": [
+      "--config",
+      "./tests/resources/nakama-config-local.yml"
+    ],
     "build": {
-      "command": "$ZED_GOLAND/ensure-dbs.sh",
-      "args": ["$ZED_WORKTREE_ROOT"],
+      "command": "$ZED_GOLAND/examples/nakama/ensure-dbs.sh",
+      "args": [
+        "$ZED_WORKTREE_ROOT"
+      ],
       "cwd": "$ZED_WORKTREE_ROOT"
     },
     "env": {
@@ -28,10 +33,15 @@
     "mode": "test",
     "program": "$ZED_DIRNAME",
     "cwd": "$ZED_DIRNAME",
-    "args": ["-test.count", "1"],
+    "args": [
+      "-test.count",
+      "1"
+    ],
     "build": {
-      "command": "$ZED_GOLAND/ensure-dbs.sh",
-      "args": ["$ZED_WORKTREE_ROOT"],
+      "command": "$ZED_GOLAND/examples/nakama/ensure-dbs.sh",
+      "args": [
+        "$ZED_WORKTREE_ROOT"
+      ],
       "cwd": "$ZED_WORKTREE_ROOT"
     }
   }

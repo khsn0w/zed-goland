@@ -1,0 +1,6 @@
+[
+  {"label": "PR: show description and comments", "command": "gh pr view --comments", "cwd": "$ZED_WORKTREE_ROOT"},
+  {"label": "PR: show CI checks", "command": "gh pr checks", "cwd": "$ZED_WORKTREE_ROOT"},
+  {"label": "PR: open in browser", "command": "gh pr view --web", "cwd": "$ZED_WORKTREE_ROOT"},
+  {"label": "go: test current package", "command": "go test -count 1 ./$(dirname \"$ZED_RELATIVE_FILE\")", "cwd": "$ZED_WORKTREE_ROOT"}
+]

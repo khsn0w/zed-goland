@@ -1,0 +1,36 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-shift-c": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: console (frontend dev server, :8080)"
+        }
+      ],
+      "ctrl-shift-s": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: run nakama"
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-c": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: console (frontend dev server, :8080)"
+        }
+      ],
+      "ctrl-shift-s": [
+        "task::Spawn",
+        {
+          "task_name": "nakama: run nakama"
+        }
+      ]
+    }
+  }
+]

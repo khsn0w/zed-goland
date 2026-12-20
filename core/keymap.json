@@ -10,19 +10,7 @@
       "ctrl-d": "debugger::Rerun",
       "cmd-f2": "debugger::Stop",
       "ctrl-alt-w": "git::Worktree",
-      "ctrl-shift-d": "debugger::Start",
-      "ctrl-shift-c": [
-        "task::Spawn",
-        {
-          "task_name": "nakama: console (frontend dev server, :8080)"
-        }
-      ],
-      "ctrl-shift-s": [
-        "task::Spawn",
-        {
-          "task_name": "nakama: run nakama"
-        }
-      ]
+      "ctrl-shift-d": "debugger::Start"
     }
   },
   {
@@ -39,19 +27,7 @@
       "ctrl-d": "debugger::Rerun",
       "cmd-f2": "debugger::Stop",
       "ctrl-alt-w": "git::Worktree",
-      "ctrl-shift-d": "debugger::Start",
-      "ctrl-shift-c": [
-        "task::Spawn",
-        {
-          "task_name": "nakama: console (frontend dev server, :8080)"
-        }
-      ],
-      "ctrl-shift-s": [
-        "task::Spawn",
-        {
-          "task_name": "nakama: run nakama"
-        }
-      ]
+      "ctrl-shift-d": "debugger::Start"
     }
   }
 ]
