@@ -16,7 +16,8 @@ git clone git@github.com:khsn0w/zed-goland.git ~/pro_workspace/zed-goland
 `setup.sh` installs:
 
 - Zed, JetBrains Mono, and the JetBrains Mono Nerd Font (for terminal prompt icons)
-- `gopls`, `dlv` (Delve, the Go debugger) and `buf` 1.76 (proto language server)
+- `gopls` and `dlv` (Delve, the Go debugger) with `go install`
+- `buf` 1.76 (proto language server), the prebuilt binary, into `bin/` of this repo. It does not replace a `buf` you already have
 - the Zed config in `~/.config/zed/`: settings, keymap, tasks, debug configs. Files already there are backed up as `*.bak.<timestamp>`
 
 To add a project example, name it: `./setup.sh nakama`. See [examples](#examples).

@@ -20,7 +20,7 @@ Only the `buf` language server runs on `.proto` files:
 
 - buf reads `buf.yaml`, so imports from your other modules and from buf registry dependencies (such as `google/api/annotations.proto`) resolve, and `⌘B` jumps into them.
 - The proto extension's other servers are turned off. They do not read `buf.yaml` and show "failed to find proto file" on those imports.
-- Use buf 1.76 or newer for the language server. Older versions (1.59) show thousands of warnings from dependency files (googleapis "unused import") on the file you have open.
+- The language server uses its own buf 1.76, in `bin/buf` of this repo (`setup.sh` downloads it). Older versions (1.59) show thousands of warnings from dependency files (googleapis "unused import") on the file you have open.
 - The language server is started through `core/buf-lsp.sh`, which writes its log to `~/Library/Logs/Zed/buf-lsp.log`.
 
 Your project can still pin another buf version for code generation. Only the editor uses this one.
